@@ -1,63 +1,63 @@
 # Pawly — Landing page
 
-Landing page pública de **Pawly**, una app de seguimiento de hábitos en construcción que combina rutinas diarias con una mascota virtual que crece contigo.
+Public landing page for **Pawly**, a habit-tracking app currently in development that pairs everyday routines with a virtual pet who grows alongside you.
 
-> La aplicación todavía no está disponible. Esta web solo presenta el concepto, sus mecánicas planificadas y el estado de desarrollo. No incluye backend, autenticación, registro ni funcionalidad real de seguimiento de hábitos.
+> The app is not available yet. This website only introduces the concept, its planned mechanics, and the current state of development. It does not include a backend, authentication, sign-up, or real habit-tracking functionality.
 
 ## Stack
 
 - [Next.js 16](https://nextjs.org) (App Router)
-- React 19 y TypeScript
+- React 19 and TypeScript
 - Tailwind CSS 4
-- [Lucide](https://lucide.dev) para iconografía
-- `next/font` con Poppins autoalojada
+- [Lucide](https://lucide.dev) for icons
+- `next/font` with self-hosted Poppins
 
-## Puesta en marcha
+## Getting started
 
 ```bash
 npm install
 npm run dev
 ```
 
-Abre [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000).
 
 ```bash
 npm run lint   # ESLint
-npm run build  # Build de producción
-npm start      # Servir el build
+npm run build  # Production build
+npm start      # Serve the production build
 ```
 
-## Estructura
+## Structure
 
 ```text
 app/
-  globals.css            Tokens de diseño, estilos base y animaciones
-  icon.svg               Favicon de la marca
-  layout.tsx             Fuente, metadatos SEO y layout raíz
-  page.tsx               Composición de la landing
+  globals.css            Design tokens, base styles, and animations
+  icon.svg               Brand favicon
+  layout.tsx             Font, SEO metadata, and root layout
+  page.tsx               Landing page composition
 components/
-  brand/BrandLogo.tsx    Marca y símbolo de Pawly
-  layout/                Navegación y footer
-  pet/PetMascot.tsx      Mascota virtual en SVG (variantes clásica y constructora)
-  sections/              Hero, cómo funciona, gamificación, características y construcción
-  ui/                    ButtonLink y SectionHeading
+  brand/BrandLogo.tsx    Pawly brand and symbol
+  layout/                Navigation and footer
+  pet/PetMascot.tsx      Virtual pet SVG (classic and builder variants)
+  sections/              Hero, how it works, gamification, features, and construction
+  ui/                    ButtonLink and SectionHeading
 lib/
-  content.ts             Textos de pasos, mecánicas y características
-  site.ts                Nombre, navegación y CTA del producto
+  content.ts             Copy for steps, mechanics, and features
+  site.ts                Product name, navigation, and CTA
 ```
 
-## Personalización
+## Customization
 
-- **Nombre del producto:** cambia `siteConfig.name` en `lib/site.ts`.
-- **Textos:** el contenido de las secciones está en `lib/content.ts` y en los componentes de `components/sections/`.
-- **Colores y sombras:** los tokens están en `app/globals.css` dentro de `@theme`.
-- **URL pública:** define `NEXT_PUBLIC_SITE_URL` (por ejemplo, `https://tudominio.com`) para resolver los metadatos Open Graph con una URL absoluta.
-- **Mascota:** `PetMascot` acepta las variantes `classic` y `builder`, y el recorte `full` o `face`.
+- **Product name:** update `siteConfig.name` in `lib/site.ts`.
+- **Copy:** section content lives in `lib/content.ts` and in the components under `components/sections/`.
+- **Colors and shadows:** tokens are defined in `app/globals.css` inside `@theme`.
+- **Public URL:** set `NEXT_PUBLIC_SITE_URL` (for example, `https://your-domain.com`) to resolve Open Graph metadata with an absolute URL.
+- **Mascot:** `PetMascot` accepts the `classic` and `builder` variants and the `full` or `face` crop.
 
-## Notas de implementación
+## Implementation notes
 
-- Todo el contenido es estático y se prerenderiza; no hay rutas de API ni datos dinámicos.
-- Las ilustraciones son SVG y CSS locales, sin imágenes de stock.
-- Las animaciones de entrada, el parpadeo de la mascota y los flotantes se desactivan con `prefers-reduced-motion`.
-- Las revelaciones al hacer scroll usan animaciones con `animation-timeline` y son progresivas: si el navegador no las soporta, el contenido se muestra normalmente.
-- Los valores del panel de gamificación (nivel, XP, felicidad, energía y racha) son ejemplos ilustrativos y así se indica en la interfaz.
+- All content is static and prerendered; there are no API routes or dynamic data.
+- Illustrations are local SVG and CSS, with no stock imagery.
+- Entrance animations, mascot blinking, and floating elements are disabled under `prefers-reduced-motion`.
+- Scroll reveals use `animation-timeline` as progressive enhancement; content remains visible in browsers without support.
+- Gamification panel values (level, XP, happiness, energy, and streak) are illustrative examples, and the interface labels them as such.

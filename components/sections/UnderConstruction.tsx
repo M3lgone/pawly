@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import {
   Blocks,
   Clock,
@@ -10,22 +9,16 @@ import {
 } from "lucide-react";
 import { PetMascot } from "@/components/pet/PetMascot";
 
-const statusChipStyle = {
-  "--float-rotate": "2.5deg",
-  "--float-delay": "-2.2s",
-  "--float-duration": "7s",
-} as CSSProperties;
-
 const stages = [
-  { label: "Diseño", Icon: PencilRuler },
-  { label: "Construcción", Icon: Blocks },
-  { label: "Detalles", Icon: Heart },
+  { label: "Design", Icon: PencilRuler },
+  { label: "Building", Icon: Blocks },
+  { label: "Finishing touches", Icon: Heart },
 ];
 
 export function UnderConstruction() {
   return (
     <section
-      id="en-construccion"
+      id="under-construction"
       aria-labelledby="construction-title"
       className="relative py-20 sm:py-24 lg:py-28"
     >
@@ -62,20 +55,17 @@ export function UnderConstruction() {
                   aria-hidden="true"
                   className="mt-0.5 size-3.5 shrink-0 sm:mt-0"
                 />
-                Estamos preparando algo especial.
+                We’re preparing something special.
               </p>
 
-              <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2.5">
+              <div className="mt-5">
                 <span className="inline-flex items-center gap-2 rounded-full bg-sun-400 px-3.5 py-1.5 text-[0.66rem] font-bold uppercase tracking-[0.15em] text-ink shadow-[0_10px_24px_-14px_rgba(0,0,0,0.65)] sm:text-xs">
                   <HardHat
                     aria-hidden="true"
                     className="size-4"
                     strokeWidth={2.3}
                   />
-                  En construcción
-                </span>
-                <span className="text-sm font-medium text-sage-100/70">
-                  Hecho a mano, poquito a poco.
+                  Under construction
                 </span>
               </div>
 
@@ -83,40 +73,38 @@ export function UnderConstruction() {
                 id="construction-title"
                 className="mt-6 max-w-xl text-balance text-[2.3rem] font-semibold leading-[1.08] tracking-[-0.038em] text-cream sm:text-[2.9rem] lg:text-[3.15rem]"
               >
-                Pawly está{" "}
-                <span className="text-sun-300">tomando forma.</span>
+                Pawly is{" "}
+                <span className="text-sun-300">taking shape.</span>
               </h2>
 
               <p className="mt-5 max-w-xl text-pretty text-base leading-[1.75] text-sage-100/85 sm:text-[1.06rem]">
-                Estamos trabajando para crear una experiencia que haga que
-                construir buenos hábitos sea mucho más divertido. Muy pronto
-                podrás conocer a tu nuevo compañero.
+                We’re working to create an experience that makes building good
+                habits a lot more fun. Soon you’ll get to meet your new
+                companion.
               </p>
 
               <div className="mt-8 max-w-md">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-sun-200 sm:text-[0.68rem] sm:tracking-[0.15em]">
-                    <span className="sm:hidden">Paso a paso</span>
+                  <p className="text-[0.65rem] font-semibold uppercase tracking-[0.13em] text-sun-200 sm:text-[0.68rem] sm:tracking-[0.15em]">
+                    <span className="sm:hidden">Step by step</span>
                     <span className="hidden sm:inline">
-                      Avanzando paso a paso
+                      Coming together, step by step
                     </span>
                   </p>
                   <p className="shrink-0 text-[0.68rem] font-medium text-sage-100/60 sm:text-xs">
-                    Sin fecha todavía
+                    No release date yet
                   </p>
                 </div>
 
                 <div
-                  className="mt-3 h-5 rounded-full border border-cream/10 bg-cream/[0.06] p-1"
+                  className="mt-3 rounded-full border border-cream/10 bg-cream/[0.06] p-1"
                   aria-hidden="true"
                 >
-                  <div className="relative h-full w-full overflow-hidden rounded-full bg-cream/[0.06]">
-                    <div className="construction-sweep h-full w-1/3 rounded-full bg-sun-400" />
-                  </div>
+                  <div className="construction-flow h-3 w-full rounded-full" />
                 </div>
 
                 <ul
-                  className="mt-3 flex list-none items-center justify-between gap-2 text-[0.7rem] font-medium text-sage-100/65 sm:text-xs"
+                  className="mt-3 flex list-none items-center justify-between gap-2 text-[0.68rem] font-medium text-sage-100/65 sm:text-xs"
                   aria-hidden="true"
                 >
                   {stages.map(({ label, Icon }) => (
@@ -128,18 +116,22 @@ export function UnderConstruction() {
                 </ul>
               </div>
 
-              <div className="mt-9 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
-                <span className="inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full bg-sun-400 px-6 py-3 text-[0.95rem] font-semibold text-ink shadow-[0_16px_30px_-16px_rgba(0,0,0,0.65)]">
-                  <Clock aria-hidden="true" className="size-4" strokeWidth={2.5} />
-                  Muy pronto
+              <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
+                <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-sun-300/55 bg-sun-300/[0.08] px-4 py-2 text-sm font-semibold text-sun-200">
+                  <Clock
+                    aria-hidden="true"
+                    className="size-4"
+                    strokeWidth={2.2}
+                  />
+                  Coming soon
                 </span>
-                <p className="max-w-[17rem] text-sm leading-relaxed text-sage-100/70">
-                  Aún sin fecha: preferimos hacerlo bien.
+                <p className="max-w-[19rem] text-sm leading-relaxed text-sage-100/70">
+                  No date yet — we’d rather take the time to get it right.
                 </p>
               </div>
             </div>
 
-            {/* Taller de la mascota */}
+            {/* Pet workshop */}
             <div className="relative mx-auto w-full max-w-[29rem]">
               <div className="relative aspect-square w-full">
                 <div
@@ -151,15 +143,15 @@ export function UnderConstruction() {
                   className="absolute inset-[10%] rounded-full border border-cream/[0.06] bg-sage-800"
                 />
 
-                {/* Hoja de plano */}
+                {/* Blueprint sheet */}
                 <div
                   aria-hidden="true"
                   className="absolute left-[4%] top-[52%] w-[45%] -rotate-[7deg] rounded-2xl border border-sage-300 bg-paper p-2.5 text-sage-700 shadow-[0_24px_44px_-24px_rgba(0,0,0,0.65)] sm:left-[-3%] sm:p-3"
                 >
                   <div className="blueprint-paper-lines rounded-xl border border-sage-200 p-3">
-                    <div className="flex items-center justify-between gap-2 text-[0.52rem] font-bold uppercase tracking-[0.13em] text-sage-700">
-                      <span>Plano 01</span>
-                      <span>Compañero</span>
+                    <div className="flex items-center justify-between gap-1.5 text-[0.625rem] font-bold uppercase leading-none tracking-[0.1em] text-sage-700">
+                      <span>Plan 01</span>
+                      <span>Pal</span>
                     </div>
                     <svg
                       viewBox="0 0 170 96"
@@ -252,31 +244,10 @@ export function UnderConstruction() {
                   className="absolute bottom-[12%] right-[11%] size-2 rounded-full bg-sun-300/80"
                 />
 
-                <div
-                  className="float-card absolute right-[1%] top-[6%] z-20 flex items-center gap-2.5 rounded-2xl border border-cream/10 bg-sage-800 px-3.5 py-2.5 shadow-float sm:right-[2%]"
-                  style={statusChipStyle}
-                >
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-sun-400 text-ink">
-                    <PencilRuler
-                      aria-hidden="true"
-                      className="size-3.5"
-                      strokeWidth={2.4}
-                    />
-                  </span>
-                  <div>
-                    <p className="text-[0.56rem] font-semibold uppercase tracking-[0.14em] text-sage-100/60">
-                      Estado
-                    </p>
-                    <p className="text-xs font-semibold leading-tight text-cream">
-                      En plena creación
-                    </p>
-                  </div>
-                </div>
-
                 <div className="absolute inset-x-0 bottom-[-1%] z-10 flex justify-center">
                   <PetMascot
                     variant="builder"
-                    title="Mascota virtual de Pawly con un casco de obra amarillo, sonriendo mientras la aplicación toma forma."
+                    title="Pawly's virtual pet wearing a yellow hard hat, smiling as the app takes shape."
                     className="h-auto w-[80%]"
                   />
                 </div>

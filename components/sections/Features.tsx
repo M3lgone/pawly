@@ -5,6 +5,7 @@ import {
   Droplets,
   Flame,
   Footprints,
+  Gift,
   ListChecks,
   MoonStar,
   PawPrint,
@@ -16,50 +17,50 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { features } from "@/lib/content";
 
 const featureIconTones = {
-  seguimiento: "bg-sage-100 text-sage-700",
-  mascota: "bg-sun-300 text-ink",
-  rachas: "bg-sun-100 text-sun-700",
-  progreso: "bg-sage-100 text-sage-700",
-  objetivos: "bg-coral-50 text-coral-600",
+  tracking: "bg-sage-100 text-sage-700",
+  companion: "bg-sun-300 text-ink",
+  streaks: "bg-sun-100 text-sun-700",
+  progress: "bg-sage-100 text-sage-700",
+  goals: "bg-coral-50 text-coral-600",
 } as const;
 
 const weekDays = [
-  { initial: "L", name: "Lunes", done: true },
-  { initial: "M", name: "Martes", done: true },
-  { initial: "X", name: "Miércoles", done: true },
-  { initial: "J", name: "Jueves", done: true },
-  { initial: "V", name: "Viernes", done: true, today: true },
-  { initial: "S", name: "Sábado", done: false },
-  { initial: "D", name: "Domingo", done: false },
+  { initial: "M", name: "Monday", done: true },
+  { initial: "T", name: "Tuesday", done: true },
+  { initial: "W", name: "Wednesday", done: true },
+  { initial: "T", name: "Thursday", done: true },
+  { initial: "F", name: "Friday", done: true, today: true },
+  { initial: "S", name: "Saturday", done: false },
+  { initial: "S", name: "Sunday", done: false },
 ];
 
 const progressBars = [36, 52, 44, 66, 58, 82, 100];
 
 const exampleGoals = [
   {
-    label: "Leer 10 min",
+    label: "Read 10 min",
     Icon: BookOpen,
     tone: "border-sage-200 bg-sage-100 text-sage-700",
   },
   {
-    label: "Beber agua",
+    label: "Drink water",
     Icon: Droplets,
     tone: "border-sun-200 bg-sun-100 text-sun-700",
   },
   {
-    label: "Caminar",
+    label: "Walk 20 min",
     Icon: Footprints,
     tone: "border-coral-200 bg-coral-50 text-coral-700",
   },
   {
-    label: "Dormir 8 h",
+    label: "Sleep 8 h",
     Icon: MoonStar,
     tone: "border-sage-200 bg-paper text-ink",
   },
 ];
 
 const featureCardStyles =
-  "reveal group flex h-full flex-col rounded-[2rem] border border-sage-200/80 bg-cream p-6 shadow-card transition-[translate,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1.5 hover:border-sage-300 hover:shadow-lift sm:p-8";
+  "reveal group flex h-full flex-col rounded-[2rem] border border-sage-200/80 bg-cream p-6 shadow-card transition-[translate,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1.5 hover:border-sage-300 hover:shadow-lift xl:p-8";
 
 const featureTitleStyles =
   "mt-5 text-xl font-semibold tracking-[-0.025em] text-ink sm:text-[1.3rem]";
@@ -72,7 +73,7 @@ export function Features() {
 
   return (
     <section
-      id="caracteristicas"
+      id="features"
       aria-labelledby="features-title"
       className="relative bg-paper py-20 sm:py-24 lg:py-28"
     >
@@ -80,19 +81,21 @@ export function Features() {
         <div className="reveal">
           <SectionHeading
             id="features-title"
-            eyebrow="Características"
-            title="Mucho más que una lista de tareas."
-            description="Esto es todo lo que estamos preparando para acompañarte en tu día a día: menos culpa, más ganas y alguien que te espera con una sonrisa."
+            eyebrow="Features"
+            title="More than just a to-do list."
+            description={
+              "Here's what we're building to support you every day: less guilt, more momentum, and someone who waits for you with a smile."
+            }
           />
         </div>
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-12 lg:gap-6">
-          {/* Seguimiento de hábitos */}
+          {/* Habit tracking */}
           <article
             className={`${featureCardStyles} sm:col-span-2 lg:col-span-7`}
           >
             <span
-              className={`flex size-11 items-center justify-center rounded-2xl ${featureIconTones.seguimiento}`}
+              className={`flex size-11 items-center justify-center rounded-2xl ${featureIconTones.tracking}`}
               aria-hidden="true"
             >
               <ListChecks className="size-5" strokeWidth={2.2} />
@@ -102,13 +105,13 @@ export function Features() {
               {tracking.description}
             </p>
 
-            <div className="mt-auto pt-7">
+            <div className="mt-auto pt-6">
               <div className="rounded-[1.5rem] border border-sage-200 bg-paper p-4 sm:p-5">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-sm font-semibold text-ink">Tu semana</p>
+                  <p className="text-sm font-semibold text-ink">Your week</p>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-sage-100 px-2.5 py-1 text-xs font-semibold text-sage-700">
                     <Sparkles aria-hidden="true" className="size-3.5" />
-                    5 de 7 completados
+                    5 of 7 completed
                   </span>
                 </div>
 
@@ -120,8 +123,8 @@ export function Features() {
                     >
                       <span className="sr-only">
                         {day.name}:{" "}
-                        {day.done ? "completado" : "pendiente"}
-                        {day.today ? ", hoy" : ""}
+                        {day.done ? "completed" : "not completed"}
+                        {day.today ? ", today" : ""}
                       </span>
                       <span
                         aria-hidden="true"
@@ -156,8 +159,8 @@ export function Features() {
             </div>
           </article>
 
-          {/* Tu mascota virtual */}
-          <article className="reveal group relative flex h-full min-h-[22rem] flex-col overflow-hidden rounded-[2rem] bg-sage-800 p-6 text-cream shadow-card transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-lift sm:col-span-2 sm:p-8 lg:col-span-5">
+          {/* Your virtual pet */}
+          <article className="reveal group relative flex h-full min-h-[22rem] flex-col overflow-hidden rounded-[2rem] bg-sage-800 p-6 text-cream shadow-card transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-lift sm:col-span-2 lg:col-span-5 xl:p-8">
             <div
               aria-hidden="true"
               className="dot-grid-light absolute -right-4 top-5 h-28 w-36 opacity-50"
@@ -168,37 +171,37 @@ export function Features() {
             />
 
             <span
-              className={`relative flex size-11 items-center justify-center rounded-2xl ${featureIconTones.mascota}`}
+              className={`relative z-10 flex size-11 items-center justify-center rounded-2xl ${featureIconTones.companion}`}
               aria-hidden="true"
             >
               <PawPrint className="size-5" strokeWidth={2.2} />
             </span>
-            <h3 className="relative mt-5 max-w-[12rem] text-xl font-semibold tracking-[-0.025em] text-cream sm:text-[1.3rem] md:max-w-sm lg:max-w-[12rem] xl:max-w-[15rem]">
+            <h3 className="relative z-10 mt-5 max-w-[12rem] text-xl font-semibold tracking-[-0.025em] text-cream sm:max-w-xs sm:text-[1.3rem] md:max-w-sm lg:max-w-[12rem] xl:max-w-[15rem]">
               {companion.title}
             </h3>
-            <p className="relative mt-2.5 max-w-[12rem] text-[0.93rem] leading-relaxed text-sage-100/85 md:max-w-sm lg:max-w-[12rem] xl:max-w-[15rem]">
+            <p className="relative z-10 mt-2.5 max-w-[12rem] text-[0.93rem] leading-relaxed text-sage-100/85 sm:max-w-xs md:max-w-sm lg:max-w-[12rem] xl:max-w-[15rem]">
               {companion.description}
             </p>
-            <span className="relative mt-6 inline-flex w-fit items-center gap-1.5 rounded-full border border-cream/15 bg-cream/10 px-3 py-1.5 text-xs font-semibold text-cream">
+            <span className="relative z-10 mt-6 inline-flex w-fit items-center gap-1.5 rounded-full border border-cream/15 bg-cream/10 px-3 py-1.5 text-xs font-semibold text-cream">
               <Sparkles
                 aria-hidden="true"
                 className="size-3.5 text-sun-300"
               />
-              Crece contigo
+              Grows with you
             </span>
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-8 -right-3 w-36 select-none md:right-0 md:w-56 lg:-right-3 lg:w-36 xl:-right-5 xl:w-44"
+              className="pointer-events-none absolute bottom-0 -right-3 z-0 w-36 select-none sm:w-44 md:right-0 md:w-56 lg:-right-2 lg:w-36 xl:-right-4 xl:w-44"
             >
               <PetMascot focus="face" className="h-auto w-full" />
             </div>
           </article>
 
-          {/* Rachas y recompensas */}
+          {/* Streaks & rewards */}
           <article className={`${featureCardStyles} lg:col-span-4`}>
             <span
-              className={`flex size-11 items-center justify-center rounded-2xl ${featureIconTones.rachas}`}
+              className={`flex size-11 items-center justify-center rounded-2xl ${featureIconTones.streaks}`}
               aria-hidden="true"
             >
               <Flame className="size-5" strokeWidth={2.2} />
@@ -206,11 +209,11 @@ export function Features() {
             <h3 className={featureTitleStyles}>{streaks.title}</h3>
             <p className={featureTextStyles}>{streaks.description}</p>
 
-            <div className="mt-auto pt-7">
+            <div className="mt-auto pt-6">
               <div className="rounded-2xl border border-sage-200 bg-paper p-4">
                 <div className="flex items-center justify-between gap-3">
                   <p className="text-xs font-semibold text-ink">
-                    Racha actual
+                    7-day streak
                   </p>
                   <span className="inline-flex items-center gap-1 text-xs font-semibold text-coral-700">
                     <Flame
@@ -218,7 +221,7 @@ export function Features() {
                       className="size-3.5 text-coral-500"
                       fill="currentColor"
                     />
-                    7 días
+                    7 days
                   </span>
                 </div>
                 <div
@@ -234,14 +237,34 @@ export function Features() {
                     </span>
                   ))}
                 </div>
+
+                <div className="mt-3 flex items-center gap-3 border-t border-sage-100 pt-3">
+                  <span
+                    className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-sun-100 text-sun-700"
+                    aria-hidden="true"
+                  >
+                    <Gift className="size-4" strokeWidth={2.2} />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                      Unlocked
+                    </p>
+                    <p className="text-xs font-semibold leading-tight text-ink">
+                      Cozy scarf
+                    </p>
+                  </div>
+                  <span className="shrink-0 rounded-full bg-coral-100 px-2 py-0.5 text-[0.65rem] font-semibold text-coral-700">
+                    New
+                  </span>
+                </div>
               </div>
             </div>
           </article>
 
-          {/* Progreso visual */}
+          {/* Visual progress */}
           <article className={`${featureCardStyles} lg:col-span-4`}>
             <span
-              className={`flex size-11 items-center justify-center rounded-2xl ${featureIconTones.progreso}`}
+              className={`flex size-11 items-center justify-center rounded-2xl ${featureIconTones.progress}`}
               aria-hidden="true"
             >
               <ChartNoAxesColumnIncreasing
@@ -252,14 +275,23 @@ export function Features() {
             <h3 className={featureTitleStyles}>{progress.title}</h3>
             <p className={featureTextStyles}>{progress.description}</p>
 
-            <div className="mt-auto pt-7">
+            <div className="mt-auto pt-6">
               <div className="rounded-2xl border border-sage-200 bg-paper p-4">
                 <div
                   role="img"
-                  aria-label="Gráfica ilustrativa que muestra una evolución creciente a lo largo de siete semanas."
+                  aria-label="Illustrative bar chart showing steady progress over the past seven weeks."
                 >
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="text-xs font-semibold text-ink">
+                      Weekly momentum
+                    </p>
+                    <Sparkles
+                      aria-hidden="true"
+                      className="size-3.5 text-sage-600"
+                    />
+                  </div>
                   <div
-                    className="flex h-24 items-end gap-1.5 sm:gap-2"
+                    className="mt-3 flex h-16 items-end gap-1.5 sm:gap-2"
                     aria-hidden="true"
                   >
                     {progressBars.map((height, index) => (
@@ -279,23 +311,23 @@ export function Features() {
                     ))}
                   </div>
                   <div
-                    className="mt-2.5 flex items-center justify-between text-[0.6rem] font-medium text-ink-muted"
+                    className="mt-2.5 flex items-center justify-between text-[0.65rem] font-medium text-ink-muted"
                     aria-hidden="true"
                   >
-                    <span>Hace 7 semanas</span>
-                    <span className="font-semibold text-ink">Hoy</span>
+                    <span>7 weeks ago</span>
+                    <span className="font-semibold text-ink">Today</span>
                   </div>
                 </div>
               </div>
             </div>
           </article>
 
-          {/* Objetivos personalizados */}
+          {/* Custom goals */}
           <article
             className={`${featureCardStyles} sm:col-span-2 lg:col-span-4`}
           >
             <span
-              className={`flex size-11 items-center justify-center rounded-2xl ${featureIconTones.objetivos}`}
+              className={`flex size-11 items-center justify-center rounded-2xl ${featureIconTones.goals}`}
               aria-hidden="true"
             >
               <Target className="size-5" strokeWidth={2.2} />
@@ -303,26 +335,29 @@ export function Features() {
             <h3 className={featureTitleStyles}>{customGoals.title}</h3>
             <p className={featureTextStyles}>{customGoals.description}</p>
 
-            <div className="mt-auto pt-7">
+            <div className="mt-auto pt-6">
               <div className="rounded-2xl border border-sage-200 bg-paper p-4">
                 <p className="text-xs font-semibold text-ink">
-                  Ejemplos de objetivos
+                  Examples of goals
                 </p>
-                <ul className="mt-3 flex list-none flex-wrap gap-2">
+                <ul className="mt-3 grid max-w-md list-none grid-cols-2 gap-2">
                   {exampleGoals.map(({ label, Icon, tone }) => (
                     <li
                       key={label}
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${tone}`}
+                      className={`inline-flex h-8 items-center justify-center gap-1.5 justify-self-start whitespace-nowrap rounded-full border px-2 text-[0.68rem] font-semibold ${tone}`}
                     >
                       <Icon
                         aria-hidden="true"
-                        className="size-3.5"
+                        className="size-3.5 shrink-0"
                         strokeWidth={2.4}
                       />
                       {label}
                     </li>
                   ))}
                 </ul>
+                <p className="mt-3 text-[0.65rem] font-medium leading-relaxed text-ink-muted">
+                  Mix and match at your own pace.
+                </p>
               </div>
             </div>
           </article>

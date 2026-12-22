@@ -1,95 +1,95 @@
 export const steps = [
   {
-    id: "elige",
+    id: "choose",
     number: "01",
-    title: "Elige tus hábitos",
+    title: "Choose your habits",
     description:
-      "Define las rutinas diarias que quieres construir y elige cuáles quieres seguir de cerca.",
+      "Pick the daily routines you want to build and decide which ones to keep front and center.",
   },
   {
-    id: "completa",
+    id: "complete",
     number: "02",
-    title: "Completa tus objetivos",
+    title: "Complete your goals",
     description:
-      "Cada hábito que marcas como hecho suma experiencia, alimenta tu racha y te acerca a nuevas recompensas.",
+      "Every habit you complete earns XP, keeps your streak alive, and brings new rewards closer.",
   },
   {
-    id: "cuida",
+    id: "care",
     number: "03",
-    title: "Cuida de tu mascota",
+    title: "Care for your pet",
     description:
-      "Tu compañero crece, evoluciona y se vuelve más feliz a medida que mantienes tus hábitos.",
+      "Your companion grows, evolves, and gets happier as you keep showing up for your habits.",
   },
 ] as const;
 
 export const mechanics = [
   {
     id: "xp",
-    title: "Experiencia (XP)",
+    title: "Experience (XP)",
     description:
-      "Cada objetivo completado sumará puntos para ayudar a tu compañero a crecer.",
+      "Every completed goal will earn XP to help your companion grow.",
   },
   {
-    id: "rachas",
-    title: "Rachas diarias",
+    id: "streaks",
+    title: "Daily streaks",
     description:
-      "Los días seguidos mantendrán viva la llama y traerán pequeñas sorpresas.",
+      "Consecutive days keep the flame alive and bring little surprises along the way.",
   },
   {
-    id: "felicidad",
-    title: "Felicidad",
+    id: "happiness",
+    title: "Happiness",
     description:
-      "Tu constancia se notará en su sonrisa: los buenos hábitos lo hacen más feliz.",
+      "Your consistency shows in their smile—good habits make them happier.",
   },
   {
-    id: "energia",
-    title: "Energía",
+    id: "energy",
+    title: "Energy",
     description:
-      "Cumplir tus metas le dará bríos para jugar, explorar y acompañarte mejor.",
+      "Hitting your goals gives them energy to play, explore, and keep you company.",
   },
   {
-    id: "niveles",
-    title: "Niveles y evolución",
+    id: "levels",
+    title: "Levels & evolution",
     description:
-      "Subirá de nivel contigo y descubrirá nuevas etapas por el camino.",
+      "They'll level up alongside you and unlock new stages along the way.",
   },
   {
-    id: "recompensas",
-    title: "Recompensas y accesorios",
+    id: "rewards",
+    title: "Rewards & accessories",
     description:
-      "Podrás desbloquear detalles y objetos especiales para personalizarlo.",
+      "You'll be able to unlock special looks and accessories to make them your own.",
   },
 ] as const;
 
 export const features = [
   {
-    id: "seguimiento",
-    title: "Seguimiento de hábitos",
+    id: "tracking",
+    title: "Habit tracking",
     description:
-      "Podrás marcar tus hábitos del día y ver tu avance de un vistazo. Claro, sencillo y sin hojas de cálculo.",
+      "You'll be able to check off daily habits and see your progress at a glance. Clear, simple, and no spreadsheets required.",
   },
   {
-    id: "mascota",
-    title: "Tu mascota virtual",
+    id: "companion",
+    title: "Your virtual pet",
     description:
-      "Un compañero que crece contigo: cuanto más cuidas tus hábitos, más feliz y fuerte se vuelve.",
+      "A companion that grows with you: the more you care for your habits, the happier and stronger they get.",
   },
   {
-    id: "rachas",
-    title: "Rachas y recompensas",
+    id: "streaks",
+    title: "Streaks & rewards",
     description:
-      "La constancia tendrá premio. Mantén tu racha y desbloquea pequeños tesoros para tu mascota.",
+      "Consistency pays off. Keep your streak going and unlock little treasures for your pet.",
   },
   {
-    id: "progreso",
-    title: "Progreso visual",
+    id: "progress",
+    title: "Visual progress",
     description:
-      "Tus logros y avances estarán a la vista para que nunca pierdas de vista todo lo que ya has construido.",
+      "Your wins and progress will be easy to see, so you never lose sight of everything you've already built.",
   },
   {
-    id: "objetivos",
-    title: "Objetivos personalizados",
+    id: "goals",
+    title: "Custom goals",
     description:
-      "Diseñarás una rutina que encaje con tu vida: tú eliges los hábitos y el ritmo.",
+      "You'll shape a routine that fits your life—you pick the habits and set the pace.",
   },
 ] as const;

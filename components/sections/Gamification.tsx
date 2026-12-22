@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import {
-  Check,
   Flame,
   Gift,
   Heart,
@@ -15,20 +14,20 @@ import { mechanics } from "@/lib/content";
 
 const mechanicIcons = {
   xp: Star,
-  rachas: Flame,
-  felicidad: Heart,
-  energia: Zap,
-  niveles: TrendingUp,
-  recompensas: Gift,
+  streaks: Flame,
+  happiness: Heart,
+  energy: Zap,
+  levels: TrendingUp,
+  rewards: Gift,
 } as const;
 
 const mechanicTones = {
   xp: "bg-sun-100 text-sun-700",
-  rachas: "bg-coral-100 text-coral-700",
-  felicidad: "bg-coral-50 text-coral-600",
-  energia: "bg-sun-100 text-sun-700",
-  niveles: "bg-sage-100 text-sage-700",
-  recompensas: "bg-sage-100 text-sage-700",
+  streaks: "bg-coral-100 text-coral-700",
+  happiness: "bg-coral-50 text-coral-600",
+  energy: "bg-sun-100 text-sun-700",
+  levels: "bg-sage-100 text-sage-700",
+  rewards: "bg-sage-100 text-sage-700",
 } as const;
 
 const floatingBadgeStyle = {
@@ -40,7 +39,7 @@ const floatingBadgeStyle = {
 export function Gamification() {
   return (
     <section
-      id="gamificacion"
+      id="gamification"
       aria-labelledby="gamification-title"
       className="relative border-y border-sage-100 bg-sage-50 py-20 sm:py-24 lg:py-28"
     >
@@ -51,9 +50,9 @@ export function Gamification() {
               <SectionHeading
                 id="gamification-title"
                 align="left"
-                eyebrow="Gamificación"
-                title="Cada hábito cuenta para algo más."
-                description="Lo que haces por ti también se nota en tu compañero. Estas son las mecánicas que estamos construyendo para que cada pequeño logro se sienta especial."
+                eyebrow="Gamification"
+                title="Every habit adds up to something bigger."
+                description="What you do for yourself shows up in your companion, too. These are the mechanics we're building so every small win feels special."
               />
             </div>
 
@@ -94,12 +93,12 @@ export function Gamification() {
             />
 
             <div className="relative rounded-[2.1rem] border border-sage-200 bg-paper p-3 shadow-lift sm:p-4">
-              <span className="absolute -top-3 right-6 z-10 inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.15em] text-cream shadow-sm">
+              <span className="absolute -top-3 right-6 z-10 inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-cream shadow-sm">
                 <span
                   aria-hidden="true"
                   className="size-1.5 rounded-full bg-sun-300"
                 />
-                Vista previa
+                Preview
               </span>
 
               <div className="rounded-[1.65rem] bg-sage-50 p-4 sm:p-5">
@@ -111,11 +110,11 @@ export function Gamification() {
                     />
                   </div>
                   <div>
-                    <p className="text-[0.62rem] font-semibold uppercase tracking-[0.15em] text-ink-muted">
-                      Tu compañero
+                    <p className="text-[0.65rem] font-semibold uppercase tracking-[0.13em] text-ink-muted">
+                      Your companion
                     </p>
                     <p className="mt-0.5 text-lg font-semibold tracking-[-0.02em] text-ink">
-                      Nivel 4 · Explorador
+                      Level 4 · Explorer
                     </p>
                   </div>
                 </div>
@@ -128,7 +127,7 @@ export function Gamification() {
                         className="size-4 text-sun-500"
                         fill="currentColor"
                       />
-                      Experiencia
+                      Experience
                     </span>
                     <span className="text-sm font-semibold tabular-nums text-ink">
                       320{" "}
@@ -139,7 +138,7 @@ export function Gamification() {
                   </div>
                   <div
                     role="progressbar"
-                    aria-label="Experiencia de ejemplo"
+                    aria-label="Example experience"
                     aria-valuemin={0}
                     aria-valuemax={500}
                     aria-valuenow={320}
@@ -148,7 +147,7 @@ export function Gamification() {
                     <div className="h-full w-[64%] rounded-full bg-sage-600" />
                   </div>
                   <p className="mt-2 text-xs text-ink-muted">
-                    A 180 XP para subir al nivel 5
+                    180 XP to level 5
                   </p>
                 </div>
 
@@ -161,7 +160,7 @@ export function Gamification() {
                           className="size-4 text-coral-500"
                           fill="currentColor"
                         />
-                        Felicidad
+                        Happiness
                       </span>
                       <span className="text-sm font-semibold tabular-nums text-ink">
                         85%
@@ -169,7 +168,7 @@ export function Gamification() {
                     </div>
                     <div
                       role="progressbar"
-                      aria-label="Felicidad de ejemplo"
+                      aria-label="Example happiness"
                       aria-valuemin={0}
                       aria-valuemax={100}
                       aria-valuenow={85}
@@ -187,7 +186,7 @@ export function Gamification() {
                           className="size-4 text-sun-600"
                           fill="currentColor"
                         />
-                        Energía
+                        Energy
                       </span>
                       <span className="text-sm font-semibold tabular-nums text-ink">
                         70%
@@ -195,7 +194,7 @@ export function Gamification() {
                     </div>
                     <div
                       role="progressbar"
-                      aria-label="Energía de ejemplo"
+                      aria-label="Example energy"
                       aria-valuemin={0}
                       aria-valuemax={100}
                       aria-valuenow={70}
@@ -217,10 +216,10 @@ export function Gamification() {
                     </span>
                     <div>
                       <p className="text-sm font-semibold leading-tight text-ink">
-                        Racha de 7 días
+                        7-day streak
                       </p>
                       <p className="mt-0.5 text-xs text-ink-muted">
-                        Un día más, un pasito más.
+                        One day at a time.
                       </p>
                     </div>
                   </div>
@@ -233,7 +232,7 @@ export function Gamification() {
                         key={index}
                         className="flex size-5 items-center justify-center rounded-md bg-coral-100 text-coral-600"
                       >
-                        <Check className="size-3" strokeWidth={3.2} />
+                        <Flame className="size-3" fill="currentColor" />
                       </span>
                     ))}
                   </div>
@@ -246,10 +245,10 @@ export function Gamification() {
                   />
                   <p>
                     <span className="font-semibold">
-                      Mecánicas planificadas.
+                      Planned mechanics.
                     </span>{" "}
-                    Los niveles, la energía y los valores mostrados son solo un
-                    ejemplo de cómo funcionará Pawly.
+                    Levels, energy, and the values shown here are only an
+                    example of how Pawly will work.
                   </p>
                 </div>
               </div>
@@ -263,15 +262,15 @@ export function Gamification() {
                 <Sparkles aria-hidden="true" className="size-3.5" />
               </span>
               <span className="text-xs font-semibold text-ink">
-                +15 XP por hábito
+                +15 XP per habit
               </span>
             </div>
 
             <figcaption className="sr-only">
-              Panel ilustrativo del estado de la mascota. Muestra valores de
-              ejemplo: nivel 4, 320 de 500 puntos de experiencia, 85% de
-              felicidad, 70% de energía y una racha de 7 días. Estas mecánicas
-              están planificadas y la aplicación sigue en desarrollo.
+              Illustrative pet status panel showing example values: level 4,
+              320 of 500 experience points, 85% happiness, 70% energy, and a
+              7-day streak. These mechanics are planned and the app is still in
+              development.
             </figcaption>
           </figure>
         </div>

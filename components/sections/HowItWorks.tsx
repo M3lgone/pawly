@@ -4,11 +4,7 @@ import { PetMascot } from "@/components/pet/PetMascot";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { steps } from "@/lib/content";
 
-const habits = [
-  "Leer 10 minutos",
-  "Caminar 20 minutos",
-  "Beber 8 vasos de agua",
-];
+const habits = ["Read 10 min", "Walk 20 min", "Drink 8 glasses"];
 
 function floatStyle(rotate: string, delay: string): CSSProperties {
   return {
@@ -30,7 +26,7 @@ function StepBadge({
       className={`absolute left-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-paper px-2.5 py-1 text-[0.65rem] font-semibold shadow-sm ${color}`}
     >
       <span className="size-1.5 rounded-full bg-coral-500" aria-hidden="true" />
-      Paso {number}
+      Step {number}
     </span>
   );
 }
@@ -45,18 +41,16 @@ function ChooseHabitsVisual() {
 
         <div className="absolute inset-x-5 bottom-0 top-10 rounded-t-[1.25rem] border border-b-0 border-sage-200 bg-paper px-4 pb-3 pt-3.5 shadow-[0_-12px_30px_-24px_rgba(31,56,45,0.4)]">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-semibold text-ink">
-              Mis hábitos de hoy
-            </p>
-            <span className="rounded-full bg-sage-100 px-2 py-0.5 text-[0.62rem] font-semibold text-sage-700">
-              3 de 3
+            <p className="text-xs font-semibold text-ink">Today&apos;s habits</p>
+            <span className="rounded-full bg-sage-100 px-2 py-0.5 text-[0.65rem] font-semibold text-sage-700">
+              3 of 3
             </span>
           </div>
           <ul className="mt-2.5 space-y-1.5">
             {habits.map((habit) => (
               <li
                 key={habit}
-                className="flex h-7 items-center gap-2 rounded-lg bg-sage-50 px-2 text-[0.66rem] font-medium text-ink"
+                className="flex h-7 items-center gap-2 rounded-lg bg-sage-50 px-2 text-[0.68rem] font-medium text-ink"
               >
                 <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-sage-600 text-cream">
                   <Check
@@ -65,7 +59,7 @@ function ChooseHabitsVisual() {
                     strokeWidth={3.5}
                   />
                 </span>
-                <span className="truncate">{habit}</span>
+                <span className="whitespace-nowrap">{habit}</span>
               </li>
             ))}
           </ul>
@@ -121,8 +115,8 @@ function CompleteGoalsVisual() {
                 className="size-8 text-sage-700"
                 strokeWidth={3}
               />
-              <span className="mt-0.5 text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-ink-muted">
-                ¡Hecho!
+              <span className="mt-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                All done
               </span>
             </span>
           </div>
@@ -146,7 +140,7 @@ function CompleteGoalsVisual() {
         />
 
         <div className="absolute bottom-4 right-4 rounded-full bg-paper px-3 py-1.5 text-[0.65rem] font-semibold text-ink shadow-sm">
-          3 de 4 hábitos
+          3 of 4 habits
         </div>
       </div>
     </div>
@@ -166,7 +160,7 @@ function CarePetVisual() {
         <StepBadge number="03" color="text-coral-700" />
 
         <div
-          className="float-card absolute right-4 top-12 flex items-center gap-1.5 rounded-full border border-ink/8 bg-paper px-2.5 py-1.5 text-[0.66rem] font-semibold text-coral-700 shadow-float"
+          className="float-card absolute right-4 top-4 flex items-center gap-1.5 rounded-full border border-ink/8 bg-paper px-2.5 py-1.5 text-[0.66rem] font-semibold text-coral-700 shadow-float"
           style={floatStyle("3deg", "-2.3s")}
         >
           <Heart
@@ -174,10 +168,10 @@ function CarePetVisual() {
             className="size-3.5 text-coral-500"
             fill="currentColor"
           />
-          Más feliz
+          Feeling happier
         </div>
 
-        <div className="absolute inset-x-0 bottom-[-22px] flex justify-center">
+        <div className="absolute inset-x-0 bottom-0 flex justify-center">
           <PetMascot focus="face" className="h-auto w-40" />
         </div>
 
@@ -191,15 +185,15 @@ function CarePetVisual() {
 }
 
 const stepVisuals = {
-  elige: <ChooseHabitsVisual />,
-  completa: <CompleteGoalsVisual />,
-  cuida: <CarePetVisual />,
+  choose: <ChooseHabitsVisual />,
+  complete: <CompleteGoalsVisual />,
+  care: <CarePetVisual />,
 } as const;
 
 export function HowItWorks() {
   return (
     <section
-      id="como-funciona"
+      id="how-it-works"
       aria-labelledby="how-title"
       className="relative py-20 sm:py-24 lg:py-28"
     >
@@ -207,14 +201,14 @@ export function HowItWorks() {
         <div className="reveal">
           <SectionHeading
             id="how-title"
-            eyebrow="Cómo funciona"
+            eyebrow="How it works"
             title={
               <>
-                Pequeños hábitos.{" "}
-                <span className="text-sage-700">Grandes aventuras.</span>
+                Small habits.{" "}
+                <span className="text-sage-700">Big adventures.</span>
               </>
             }
-            description="Tres pasos muy sencillos para que cuidarte también sea un juego."
+            description="Three simple steps to make self-care feel like a game."
           />
         </div>
 

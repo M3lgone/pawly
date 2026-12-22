@@ -37,8 +37,8 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-ink/5 bg-cream/90 backdrop-blur-md">
       <div className="site-container flex h-[4.5rem] items-center justify-between gap-4 lg:h-20">
         <a
-          href="#inicio"
-          aria-label={`${siteConfig.name}, volver al inicio`}
+          href="#home"
+          aria-label={`${siteConfig.name} home`}
           className="rounded-xl"
           onClick={() => setIsOpen(false)}
         >
@@ -46,7 +46,7 @@ export function Navbar() {
         </a>
 
         <nav
-          aria-label="Navegación principal"
+          aria-label="Primary navigation"
           className="hidden items-center gap-9 lg:flex"
         >
           {siteConfig.navigation.map((item) => (
@@ -71,7 +71,7 @@ export function Navbar() {
           className="inline-flex size-11 items-center justify-center rounded-full border border-sage-200 bg-paper text-ink transition-colors hover:border-sage-400 hover:bg-sage-50 lg:hidden"
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
-          aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
+          aria-label={isOpen ? "Close menu" : "Open menu"}
           onClick={() => setIsOpen((current) => !current)}
         >
           {isOpen ? (
@@ -92,7 +92,7 @@ export function Navbar() {
       >
         <div className="overflow-hidden">
           <nav
-            aria-label="Navegación móvil"
+            aria-label="Mobile navigation"
             className="site-container flex flex-col gap-1 py-4"
           >
             {siteConfig.navigation.map((item) => (

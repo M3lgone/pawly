@@ -1,23 +1,23 @@
 export const siteConfig = {
   name: "Pawly",
   shortDescription:
-    "Tus hábitos, su felicidad. Convierte tus pequeños hábitos diarios en grandes aventuras junto a tu mascota virtual.",
+    "Your habits, their happiness. Turn your small daily habits into big adventures alongside your virtual pet.",
   description:
-    "Pawly convierte tus pequeños hábitos diarios en grandes aventuras. Completa tus objetivos, consigue recompensas y ayuda a tu mascota virtual a crecer cada día. La app está en construcción.",
+    "Pawly turns your small daily habits into big adventures. Complete your goals, earn rewards, and help your virtual pet grow every day. The app is currently in development.",
   url: process.env.NEXT_PUBLIC_SITE_URL,
   navigation: [
-    { label: "Inicio", href: "#inicio" },
-    { label: "Cómo funciona", href: "#como-funciona" },
-    { label: "Características", href: "#caracteristicas" },
+    { label: "Home", href: "#home" },
+    { label: "How it works", href: "#how-it-works" },
+    { label: "Features", href: "#features" },
   ],
   footerNavigation: [
-    { label: "Inicio", href: "#inicio" },
-    { label: "Cómo funciona", href: "#como-funciona" },
-    { label: "Características", href: "#caracteristicas" },
-    { label: "En construcción", href: "#en-construccion" },
+    { label: "Home", href: "#home" },
+    { label: "How it works", href: "#how-it-works" },
+    { label: "Features", href: "#features" },
+    { label: "Under construction", href: "#under-construction" },
   ],
   primaryCta: {
-    label: "Descubre Pawly",
-    href: "#como-funciona",
+    label: "Discover Pawly",
+    href: "#how-it-works",
   },
 } as const;

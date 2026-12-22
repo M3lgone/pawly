@@ -10,7 +10,7 @@ const poppins = Poppins({
   display: "swap",
 });
 
-const pageTitle = `${siteConfig.name} | Tus hábitos, su felicidad`;
+const pageTitle = `${siteConfig.name} | Your habits, their happiness`;
 
 export const metadata: Metadata = {
   metadataBase: siteConfig.url ? new URL(siteConfig.url) : undefined,
@@ -22,18 +22,18 @@ export const metadata: Metadata = {
   applicationName: siteConfig.name,
   keywords: [
     "Pawly",
-    "hábitos",
-    "seguimiento de hábitos",
-    "mascota virtual",
-    "gamificación",
-    "rutinas saludables",
-    "app de hábitos",
+    "habits",
+    "habit tracker",
+    "virtual pet",
+    "gamification",
+    "healthy routines",
+    "habit app",
   ],
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
   openGraph: {
     type: "website",
-    locale: "es_ES",
+    locale: "en_US",
     siteName: siteConfig.name,
     title: pageTitle,
     description: siteConfig.shortDescription,
@@ -58,10 +58,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={poppins.variable}>
+    <html lang="en" className={poppins.variable}>
       <body className="min-h-screen bg-cream font-sans text-ink antialiased">
-        <a href="#contenido" className="skip-link">
-          Saltar al contenido
+        <a href="#content" className="skip-link">
+          Skip to content
         </a>
         {children}
       </body>

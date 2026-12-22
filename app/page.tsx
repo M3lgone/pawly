@@ -10,7 +10,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main id="contenido">
+      <main id="content">
         <Hero />
         <HowItWorks />
         <Gamification />
